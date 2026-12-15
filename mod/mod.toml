@@ -1,0 +1,77 @@
+#:schema https://longshot.magicbean.dev/schemas/mod.schema.json
+id = "erlo68/achievements"
+name = "Achievements"
+version = "0.3.3"
+icon = "media/icon.png"
+images = ["media/achievements.png", "media/toast-settings.png"]
+description = "Track 102 milestones and 56 time medals in the pause menu, with hints, live counters and customizable unlock notifications. Complete all 158 to earn the Gold Rupee."
+longDescription = "DESCRIPTION.md"
+sourceCode = "https://github.com/erlo68/Longshot-Achievements"
+author = "erlo68"
+license = "GPL-3.0-or-later"
+api = "0.1"
+runtime = "js"
+entry = "src/index.ts"
+exports = ["register", "reportProgress"]
+requires = ["game.flags.getMany", "progress.catalogue", "progress.states", "game.pauseMenu.addPage", "items.held", "items.checksReset", "game.flags.placement", "content.read.placements", "world.destinations", "input.pad.state"]
+permissions = ["state.read", "content.read", "items.read", "storage", "ui.hud", "ui.settings", "ui.pausemenu", "input.read"]
+
+[game]
+builds = ["*"]
+
+[[settings]]
+id = "achievements_enabled"
+type = "toggle"
+label = "Enable achievements"
+help = "Track and award achievements, and show the Achievements page in the pause menu. Turning this off keeps your earned achievements."
+default = true
+
+[[settings]]
+id = "notifications"
+shownIf = "achievements_enabled"
+type = "toggle"
+label = "Show toast on achievement unlock"
+help = "Show a pop-up when you earn an achievement. The preview buttons still work when this is off."
+default = true
+
+[[settings]]
+id = "toast_corner"
+shownIf = "achievements_enabled"
+type = "choice"
+label = "Toast corner"
+options = ["Top right", "Top left", "Bottom right", "Bottom left"]
+default = 0
+
+[[settings]]
+id = "toast_size"
+shownIf = "achievements_enabled"
+type = "choice"
+label = "Toast size"
+options = ["Small", "Middle", "Big"]
+default = 0
+help = "Scale the toast card, gem, and text together."
+
+[[settings]]
+id = "toast_duration"
+shownIf = "achievements_enabled"
+type = "choice"
+label = "Toast duration"
+options = ["Short", "Standard", "Long"]
+default = 1
+help = "How long the toast stays on the screen. The final Gold toast stays visible a little longer."
+
+[[settings]]
+id = "toast_animation"
+shownIf = "achievements_enabled"
+type = "toggle"
+label = "Animate toasts"
+default = true
+help = "Slide and fade the toast in and out. Turn this off for an instant appearance."
+
+[[settings]]
+id = "toast_details"
+shownIf = "achievements_enabled"
+type = "toggle"
+label = "Show achievement description"
+default = true
+help = "Show the description below the achievement title. Turn this off for a smaller toast."
