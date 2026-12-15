@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="core" x1="0" y1="0" x2="0" y2="1">
+<stop stop-color="#ffeab0"/>
+<stop offset="1" stop-color="#c68e27"/>
+</linearGradient>
+<clipPath id="medal">
+<circle cx="32" cy="32" r="29.88"/>
+</clipPath>
+<radialGradient id="reflection">
+<stop offset="0" stop-color="#ffffff" stop-opacity="1"/>
+<stop offset=".23" stop-color="#ffffff" stop-opacity=".82"/>
+<stop offset="1" stop-color="#fffabe" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="bronze">
+<stop offset="0" stop-color="#75420d" stop-opacity="1"/>
+<stop offset=".64" stop-color="#432a15" stop-opacity="1"/>
+<stop offset="1" stop-color="#24160f" stop-opacity="1"/>
+</radialGradient>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#a65a14" stop-opacity="1"/>
+<stop offset=".12" stop-color="#ffd471" stop-opacity="1"/>
+<stop offset=".23" stop-color="#fff6c5" stop-opacity="1"/>
+<stop offset=".36" stop-color="#ffc447" stop-opacity="1"/>
+<stop offset=".56" stop-color="#d2801a" stop-opacity="1"/>
+<stop offset=".72" stop-color="#ffda71" stop-opacity="1"/>
+<stop offset=".83" stop-color="#fff3b4" stop-opacity="1"/>
+<stop offset="1" stop-color="#cc7e11" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="inner" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#985119" stop-opacity="1"/>
+<stop offset=".25" stop-color="#f3b340" stop-opacity="1"/>
+<stop offset=".52" stop-color="#9b5b21" stop-opacity="1"/>
+<stop offset=".75" stop-color="#d39126" stop-opacity="1"/>
+<stop offset="1" stop-color="#fff2b1" stop-opacity="1"/>
+</linearGradient>
+<radialGradient id="bloom">
+<stop offset="0" stop-color="#ffbf27" stop-opacity=".87"/>
+<stop offset=".55" stop-color="#ffa20d" stop-opacity=".24"/>
+<stop offset="1" stop-color="#ff8206" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="glow">
+<stop offset="0" stop-color="#fffccc" stop-opacity="1"/>
+<stop offset=".18" stop-color="#ffd762" stop-opacity=".82"/>
+<stop offset=".39" stop-color="#ffb200" stop-opacity=".42"/>
+<stop offset=".68" stop-color="#ff8c06" stop-opacity=".15"/>
+<stop offset="1" stop-color="#ffb819" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff9c9" stop-opacity="1"/>
+<stop offset=".23" stop-color="#ffe48a" stop-opacity="1"/>
+<stop offset=".6" stop-color="#ffc63c" stop-opacity="1"/>
+<stop offset=".9" stop-color="#ee9314" stop-opacity="1"/>
+<stop offset="1" stop-color="#ffbc22" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="tl" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fffbd7" stop-opacity="1"/>
+<stop offset=".58" stop-color="#fffff4" stop-opacity="1"/>
+<stop offset="1" stop-color="#fff5a9" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="tr" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff8b6" stop-opacity="1"/>
+<stop offset=".65" stop-color="#ffe680" stop-opacity="1"/>
+<stop offset="1" stop-color="#ffd146" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="left" x1="1" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffd533" stop-opacity="1"/>
+<stop offset=".43" stop-color="#ffae0d" stop-opacity="1"/>
+<stop offset=".69" stop-color="#ffc426" stop-opacity="1"/>
+<stop offset="1" stop-color="#fff497" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="right" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#ffa409" stop-opacity="1"/>
+<stop offset=".46" stop-color="#ffc73a" stop-opacity="1"/>
+<stop offset=".5" stop-color="#ffd967" stop-opacity="1"/>
+<stop offset=".83" stop-color="#ffe783" stop-opacity="1"/>
+<stop offset="1" stop-color="#ffcb36" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="bl" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffb415" stop-opacity="1"/>
+<stop offset=".42" stop-color="#ed8511" stop-opacity="1"/>
+<stop offset=".8" stop-color="#b8560a" stop-opacity="1"/>
+<stop offset="1" stop-color="#e58a0e" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="br" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#813a06" stop-opacity="1"/>
+<stop offset=".5" stop-color="#c06105" stop-opacity="1"/>
+<stop offset=".88" stop-color="#f09d0b" stop-opacity="1"/>
+<stop offset="1" stop-color="#ffd337" stop-opacity="1"/>
+</linearGradient>
+<linearGradient id="gleam" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fffcde" stop-opacity=".1"/>
+<stop offset=".56" stop-color="#fffdee" stop-opacity=".54"/>
+<stop offset="1" stop-color="#fff5a3" stop-opacity=".13"/>
+</linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fffce1" stop-opacity="1"/>
+<stop offset=".46" stop-color="#ffec8b" stop-opacity="1"/>
+<stop offset="1" stop-color="#bd6409" stop-opacity="1"/>
+</linearGradient>
+</defs>
+<circle cx="32" cy="32" r="29" fill="url(#bronze)" stroke="url(#ring)" stroke-width="1.75"/>
+<circle cx="32" cy="32" r="29.8" fill="none" stroke="#ffdf84" stroke-width="0.22"/>
+<circle cx="32" cy="32" r="27" fill="none" stroke="#ffe59a" stroke-width="0.36"/>
+<circle cx="32" cy="32" r="24" fill="none" stroke="url(#inner)" stroke-width="0.72"/>
+<circle cx="32" cy="32" r="28" fill="url(#bloom)" stroke="none" stroke-width="0"/>
+<polygon points="32,7 47,21 47,43 32,57 17,43 17,21" fill="#ffe08a" stroke="#813e06" stroke-width="0.53"/>
+<polygon points="32,7 32,17 24,25 17,21" fill="url(#tl)" stroke="none" stroke-width="0"/>
+<polygon points="32,7 47,21 40,25 32,17" fill="url(#tr)" stroke="none" stroke-width="0"/>
+<polygon points="17,21 24,25 24,39 17,43" fill="url(#left)" stroke="none" stroke-width="0"/>
+<polygon points="47,21 47,43 40,39 40,25" fill="url(#right)" stroke="none" stroke-width="0"/>
+<polygon points="17,43 24,39 32,47 32,57" fill="url(#bl)" stroke="none" stroke-width="0"/>
+<polygon points="32,57 32,47 40,39 47,43" fill="url(#br)" stroke="none" stroke-width="0"/>
+<polygon points="32,17 40,25 40,39 32,47 24,39 24,25" fill="url(#gold)" stroke="url(#edge)" stroke-width="0.32"/>
+<polygon points="32,17 40,25 40,26.8 24,34.8 24,25" fill="url(#gleam)" stroke="none" stroke-width="0"/>
+<line x1="32" y1="7" x2="32" y2="17" fill="none" stroke="#fffcd4" stroke-width="0.43"/>
+<line x1="32" y1="47" x2="32" y2="57" fill="none" stroke="#ffe15e" stroke-width="0.32"/>
+<polygon points="32,7 47,21 47,43 32,57 17,43 17,21" fill="none" stroke="url(#edge)" stroke-width="0.3"/>
+<g clip-path="url(#medal)">
+<circle cx="49" cy="14" r="13.92" fill="url(#glow)" stroke="none" stroke-width="0"/>
+</g>
+<polygon points="49,7.951999999999999 50.566,12.434 54.238,14 50.566,15.566 49,20.048000000000002 47.434,15.566 43.762,14 47.434,12.434" fill="#ffe37c" stroke="none" stroke-width="0"/>
+<polygon points="49,8.97344 50.30152,12.69848 53.35336,14 50.30152,15.30152 49,19.02656 47.69848,15.30152 44.64664,14 47.69848,12.69848" fill="#fffef1" stroke="none" stroke-width="0"/>
+<g clip-path="url(#medal)">
+<circle cx="16" cy="20" r="5.830432081487196" fill="url(#glow)" stroke="none" stroke-width="0"/>
+</g>
+<polygon points="16,17.466777785284872 16.65592360916731,19.34407639083269 18.19395138238721,20 16.65592360916731,20.65592360916731 16,22.533222214715128 15.34407639083269,20.65592360916731 13.806048617612792,20 15.34407639083269,19.34407639083269" fill="#ffe37c" stroke="none" stroke-width="0"/>
+<polygon points="16,17.89461087043676 16.545145399619052,19.454854600380948 17.82341737113959,20 16.545145399619052,20.545145399619052 16,22.10538912956324 15.454854600380948,20.545145399619052 14.17658262886041,20 15.454854600380948,19.454854600380948" fill="#fffef1" stroke="none" stroke-width="0"/>
+<g clip-path="url(#medal)">
+<circle cx="12" cy="45" r="4.2993814115951645" fill="url(#glow)" stroke="none" stroke-width="0"/>
+</g>
+<polygon points="12,43.13199290392762 12.483680408804457,44.51631959119555 13.617827574276975,45 12.483680408804457,45.48368040880445 12,46.86800709607238 11.516319591195543,45.48368040880445 10.382172425723025,45 11.516319591195543,44.51631959119555" fill="#ffe37c" stroke="none" stroke-width="0"/>
+<polygon points="12,43.447478546819845 12.401992161984147,44.59800783801585 13.344594472843529,45 12.401992161984147,45.40199216198415 12,46.552521453180155 11.598007838015853,45.40199216198415 10.655405527156471,45 11.598007838015853,44.59800783801585" fill="#fffef1" stroke="none" stroke-width="0"/>
+<g clip-path="url(#medal)">
+<circle cx="51" cy="42" r="5.3307457177584325" fill="url(#glow)" stroke="none" stroke-width="0"/>
+</g>
+<polygon points="51,39.683882895042885 51.59970889324782,41.40029110675218 53.005922849828934,42 51.59970889324782,42.59970889324782 51,44.316117104957115 50.40029110675218,42.59970889324782 48.994077150171066,42 50.40029110675218,41.40029110675218" fill="#ffe37c" stroke="none" stroke-width="0"/>
+<polygon points="51,40.07504933943565 51.49842472461041,41.50157527538959 52.66714476852448,42 51.49842472461041,42.49842472461041 51,43.92495066056435 50.50157527538959,42.49842472461041 49.33285523147552,42 50.50157527538959,41.50157527538959" fill="#fffef1" stroke="none" stroke-width="0"/>
+<g clip-path="url(#medal)">
+<circle cx="40" cy="54" r="2.985931322022135" fill="url(#glow)" stroke="none" stroke-width="0"/>
+</g>
+<polygon points="40,52.7026643221559 40.33591727372749,53.66408272627251 41.12358536384712,54 40.33591727372749,54.33591727372749 40,55.2973356778441 39.66408272627251,54.33591727372749 38.87641463615288,54 39.66408272627251,53.66408272627251" fill="#ffe37c" stroke="none" stroke-width="0"/>
+<polygon points="40,52.9217699033029 40.27918457860907,53.72081542139093 40.933824280175166,54 40.27918457860907,54.27918457860907 40,55.0782300966971 39.72081542139093,54.27918457860907 39.066175719824834,54 39.72081542139093,53.72081542139093" fill="#fffef1" stroke="none" stroke-width="0"/>
+<g clip-path="url(#medal)">
+<circle cx="22" cy="14" r="3.4167357145671833" fill="url(#glow)" stroke="none" stroke-width="0"/>
+</g>
+<polygon points="22,12.515487241257016 22.38438276788881,13.615617232111193 23.28569408569705,14 22.38438276788881,14.384382767888807 22,15.484512758742984 21.61561723211119,14.384382767888807 20.71430591430295,14 21.61561723211119,13.615617232111193" fill="#ffe37c" stroke="none" stroke-width="0"/>
+<polygon points="22,12.766204951622498 22.319464789312033,13.680535210687967 23.06855464011266,14 22.319464789312033,14.319464789312033 22,15.233795048377502 21.680535210687967,14.319464789312033 20.93144535988734,14 21.680535210687967,13.680535210687967" fill="#fffef1" stroke="none" stroke-width="0"/>
+<circle cx="27" cy="24" r="5.75859350616587" fill="url(#reflection)" stroke="none" stroke-width="0"/>
+<polygon points="27,20.872488009582327 27.809802211804577,23.190197788195423 29.708648777415306,24 27.809802211804577,24.809802211804577 27,27.127511990417673 26.190197788195423,24.809802211804577 24.291351222584694,24 26.190197788195423,23.190197788195423" fill="#ffe37c" stroke="none" stroke-width="0"/>
+<polygon points="27,21.400690034630646 27.673035616033136,23.326964383966864 29.251188095007386,24 27.673035616033136,24.673035616033136 27,26.599309965369354 26.326964383966864,24.673035616033136 24.748811904992614,24 26.326964383966864,23.326964383966864" fill="#fffef1" stroke="none" stroke-width="0"/>
+<circle cx="43" cy="9" r="0.56" fill="#ffd46c" stroke="none" stroke-width="0"/>
+<circle cx="55" cy="24" r="0.56" fill="#ffd46c" stroke="none" stroke-width="0"/>
+<circle cx="56" cy="35" r="0.56" fill="#ffd46c" stroke="none" stroke-width="0"/>
+<circle cx="48" cy="52" r="0.56" fill="#ffd46c" stroke="none" stroke-width="0"/>
+<circle cx="23" cy="54" r="0.56" fill="#ffd46c" stroke="none" stroke-width="0"/>
+<circle cx="9" cy="33" r="0.56" fill="#ffd46c" stroke="none" stroke-width="0"/>
+<circle cx="18" cy="12" r="0.56" fill="#ffd46c" stroke="none" stroke-width="0"/>
+<circle cx="13" cy="51" r="0.56" fill="#ffd46c" stroke="none" stroke-width="0"/>
+</svg>
