@@ -1,0 +1,15 @@
+# Local builds and generated game API files
+*.lsmod
+/mod/types/
+/listing-preview/
+
+# Development fixtures and old headless previews
+/compatibility/
+/pane.png
+/settings.png
+
+# Editor files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
