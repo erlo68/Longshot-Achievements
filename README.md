@@ -18,7 +18,7 @@ Open the pause menu to see what you’ve earned, what you’ve missed and which 
 
 ## Installation
 
-1. Use **Longshot nightly 1542 or newer** for the full set of achievements.
+1. Use **Longshot nightly 1542 or later** or a **stable release after 4.1.0** that includes saved-time support. Stable 4.1.0 and earlier nightlies lack the required `game.flags.getFloat` API.
 2. Download the `.lsmod` from [Releases](https://github.com/erlo68/Longshot-Achievements/releases/latest). In the launcher, choose **Mods → Add mods → Add a file** and select it.
 3. Review the permissions, enable **Achievements** and load your save. Open the pause menu and select **Achievements**.
 
@@ -41,8 +41,6 @@ The **25 rematches** unlock their medal goals after the corresponding story vict
 
 The detail card compares your best time with the target. It shows hundredths of a second, and the medal check uses the full saved time. For example, finishing the Trial of the Spiritual Stones in **02:30.00** earns both medals. At **02:30.01** you earn Gold Time only.
 
-Older compatible builds without saved-time support can still track the 102 milestones. Unearned medals stay unavailable and the Gold Rupee keeps its original requirements.
-
 ## Controls
 
 | Action | How |
@@ -64,6 +62,7 @@ In **Toast Settings**, select any of the four corners, choose from three sizes a
 ## Saves and languages
 
 - Load an existing save to credit progress the game still records. Events with no remaining evidence in the save cannot be reconstructed.
+- The pause tab uses `game.pauseMenu.addPage`. If it’s unavailable, use **Insert → Mods → Achievements**. Without inventory counts (`items.held`), the mod still checks saved progress, chests and purchases. Goals that depend solely on inventory stay locked until the game can confirm them.
 - Earned achievements belong to the launcher profile. Counters and best times reflect the current save. Disabling tracking hides the tab and keeps earned achievements.
 - This external mod has its own storage. It does not import the earlier prototype’s private achievement history or change inventory, story flags or best times.
 - The interface supports **14 languages and regional variants** — English, French, German, Italian, Japanese, Korean, Dutch, Polish, Brazilian Portuguese, Russian, Spanish (Spain and Latin America) and Chinese (Simplified and Traditional).
