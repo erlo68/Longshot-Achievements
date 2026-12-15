@@ -1,4 +1,4 @@
-// The published declarations of erlo68/achievements 0.3.3, written by Longshot.exe mod types --lib from its manifest's "exports".
+// The published declarations of erlo68/achievements 0.3.4, written by Longshot.exe mod types --lib from its manifest's "exports".
 // A call to another mod is asynchronous: each export returns a Promise (docs/modding/mods-together.md).
 declare module "mod:erlo68/achievements" {
   /** Registers a Green, Blue or Red Rupee achievement for the calling mod and returns its full id.

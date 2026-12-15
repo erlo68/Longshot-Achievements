@@ -1,7 +1,7 @@
 #:schema https://longshot.magicbean.dev/schemas/mod.schema.json
 id = "erlo68/achievements"
 name = "Achievements"
-version = "0.3.3"
+version = "0.3.4"
 icon = "media/icon.png"
 images = ["media/achievements.png", "media/toast-settings.png"]
 description = "Track 102 milestones and 56 time medals in the pause menu, with hints, live counters and customizable unlock notifications. Complete all 158 to earn the Gold Rupee."
@@ -13,7 +13,7 @@ api = "0.1"
 runtime = "js"
 entry = "src/index.ts"
 exports = ["register", "reportProgress"]
-requires = ["game.flags.getMany", "progress.catalogue", "progress.states", "game.pauseMenu.addPage", "items.held", "items.checksReset", "game.flags.placement", "content.read.placements", "world.destinations", "input.pad.state"]
+requires = ["game.flags.getMany", "game.flags.getFloat", "progress.catalogue", "progress.states", "items.checksReset", "game.flags.placement", "content.read.placements", "world.destinations", "input.pad.state"]
 permissions = ["state.read", "content.read", "items.read", "storage", "ui.hud", "ui.settings", "ui.pausemenu", "input.read"]
 
 [game]
