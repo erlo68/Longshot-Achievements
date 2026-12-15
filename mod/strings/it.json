@@ -470,9 +470,7 @@
       "shadow": "Santuario dell’Ombra",
       "silver": "Argento",
       "nabooru": "Nabooru"
-    },
-    "pending": "Non disponibile",
-    "unavailable": "Richiede la lettura dei tempi salvati"
+    }
   },
   "count": "{current} / {target}",
   "hidden": {

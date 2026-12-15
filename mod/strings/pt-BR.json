@@ -470,9 +470,7 @@
       "shadow": "Templo das Sombras",
       "silver": "Prateado",
       "nabooru": "Nabooru"
-    },
-    "pending": "Indisponível",
-    "unavailable": "Requer acesso aos tempos salvos"
+    }
   },
   "count": "{current} / {target}",
   "hidden": {

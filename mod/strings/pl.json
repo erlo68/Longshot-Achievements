@@ -470,9 +470,7 @@
       "shadow": "Świątynia Cienia",
       "silver": "Srebrny",
       "nabooru": "Nabooru"
-    },
-    "pending": "Niedostępne",
-    "unavailable": "Wymaga odczytu zapisanych czasów"
+    }
   },
   "count": "{current} / {target}",
   "hidden": {

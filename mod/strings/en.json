@@ -470,9 +470,7 @@
       "shadow": "Shadow Temple",
       "silver": "Silver",
       "nabooru": "Nabooru"
-    },
-    "pending": "Unavailable",
-    "unavailable": "Requires support for saved times"
+    }
   },
   "count": "{current} / {target}",
   "hidden": {

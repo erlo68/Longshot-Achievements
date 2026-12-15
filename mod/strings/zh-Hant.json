@@ -470,9 +470,7 @@
       "shadow": "闇之神殿",
       "silver": "銀色",
       "nabooru": "娜波露"
-    },
-    "pending": "暫不可用",
-    "unavailable": "需要支援讀取已儲存的時間紀錄"
+    }
   },
   "count": "{current} / {target}",
   "hidden": {

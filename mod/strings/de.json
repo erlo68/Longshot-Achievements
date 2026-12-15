@@ -470,9 +470,7 @@
       "shadow": "Schattentempel",
       "silver": "Silber",
       "nabooru": "Naboru"
-    },
-    "pending": "Nicht verfügbar",
-    "unavailable": "Benötigt Unterstützung für gespeicherte Zeiten"
+    }
   },
   "count": "{current} / {target}",
   "hidden": {

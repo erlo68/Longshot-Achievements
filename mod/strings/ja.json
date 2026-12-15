@@ -470,9 +470,7 @@
       "shadow": "闇の神殿",
       "silver": "銀",
       "nabooru": "ナボール"
-    },
-    "pending": "利用不可",
-    "unavailable": "記録タイムの読み取り機能が必要です"
+    }
   },
   "count": "{current} / {target}",
   "hidden": {

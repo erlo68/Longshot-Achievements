@@ -470,9 +470,7 @@
       "shadow": "Храм Тени",
       "silver": "Серебряный",
       "nabooru": "Набуру"
-    },
-    "pending": "Недоступно",
-    "unavailable": "Нужна поддержка чтения сохранённых рекордов"
+    }
   },
   "count": "{current} / {target}",
   "hidden": {

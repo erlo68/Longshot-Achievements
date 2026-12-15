@@ -470,9 +470,7 @@
       "shadow": "Schaduwtempel",
       "silver": "Zilver",
       "nabooru": "Nabooru"
-    },
-    "pending": "Niet beschikbaar",
-    "unavailable": "Vereist toegang tot opgeslagen tijden"
+    }
   },
   "count": "{current} / {target}",
   "hidden": {

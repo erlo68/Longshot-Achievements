@@ -470,9 +470,7 @@
       "shadow": "어둠의 신전",
       "silver": "은색",
       "nabooru": "나보르"
-    },
-    "pending": "사용 불가",
-    "unavailable": "저장된 시간 기록을 읽는 기능이 필요합니다"
+    }
   },
   "count": "{current} / {target}",
   "hidden": {

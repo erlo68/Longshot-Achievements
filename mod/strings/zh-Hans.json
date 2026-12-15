@@ -470,9 +470,7 @@
       "shadow": "暗之神殿",
       "silver": "银色",
       "nabooru": "娜波露"
-    },
-    "pending": "暂不可用",
-    "unavailable": "需要支持读取已保存的用时"
+    }
   },
   "count": "{current} / {target}",
   "hidden": {

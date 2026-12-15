@@ -470,9 +470,7 @@
       "shadow": "Temple de l’Ombre",
       "silver": "Argenté",
       "nabooru": "Nabooru"
-    },
-    "pending": "Indisponible",
-    "unavailable": "Lecture des temps sauvegardés requise"
+    }
   },
   "count": "{current} / {target}",
   "hidden": {
