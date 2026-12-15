@@ -1,4 +1,3 @@
-import { has } from "longshot";
 import type { FakeGame, Tests } from "longshot/testing";
 import { catalog, goldId, newAwards, progressReader } from "../src/catalog.ts";
 
@@ -277,8 +276,8 @@ export default {
       await choose(2);
       assert.ok(game.ui.nodes("pause").some(n=>n.text==="Preview Toast"));
       await choose(-1);
-      assert.equal(game.ui.nodes("pause").some(n=>n.text==="Unavailable"), !has("game.flags.getFloat"));
-      assert.equal(game.ui.nodes("pause").some(n=>n.text==="Requires support for saved times"), !has("game.flags.getFloat"));
+      assert.ok(!game.ui.nodes("pause").some(n=>n.text==="Unavailable"));
+      assert.ok(!game.ui.nodes("pause").some(n=>n.text==="Requires support for saved times"));
       game.setSetting("achievements_enabled",false);
       await game.frames(3);
       assert.deepEqual(game.menu.pausePages,["collection","equipment","items","system"]);

@@ -1,4 +1,3 @@
-import { has } from "longshot";
 import { flags } from "longshot/game";
 import { catalogue } from "longshot/progress";
 import type { Tests } from "longshot/testing";
@@ -17,7 +16,7 @@ export default {
         if (recorded) assert.equal(flags.kind(recorded), "boolean", recorded);
         if (typeof best === "string") {
           assert.equal(flags.kind(best), "floatingPoint", best);
-          if (has("game.flags.getFloat")) assert.ok(Number.isFinite(flags.getFloat(best)), best);
+          assert.ok(Number.isFinite(flags.getFloat(best)), best);
         } else {
           for (const field of best) assert.equal(flags.kind(field), "integer", field);
           assert.ok(flags.getMany([...best]).every(Number.isInteger));

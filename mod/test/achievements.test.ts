@@ -1,5 +1,5 @@
 import { readFlags, readSavedBossTimes, resolvePlots } from "../src/save-flags.ts";
-import { has, LimitError } from "longshot";
+import { LimitError } from "longshot";
 import type { FakeGame, Tests } from "longshot/testing";
 import { read } from "longshot/content";
 import { flags } from "longshot/game";
@@ -534,7 +534,7 @@ export default {
         .enterMap("EnemyMuseum");
       await game.frames(20, { dt: 0.1 });
       // Big Octo's 30-second record beats Gold (40 s), but misses Master (20 s).
-      assert.deepEqual(unlocked(), has("game.flags.getFloat") ? [green, blue] : [green]);
+      assert.deepEqual(unlocked(), [green, blue]);
       assert.deepEqual(game.faults, []);
     },
   },
@@ -703,15 +703,6 @@ export default {
       assert.equal(flags.kind(best), "floatingPoint");
       assert.deepEqual(flags.getMany([best]), [null]);
       assert.deepEqual(earned(), { revision: 2, ids: [green] });
-      if (!has("game.flags.getFloat")) {
-        assert.ok(slow.includes("Requires support for saved times"));
-        assert.ok(slow.includes("Best time — · Target 00:40"));
-        game.setFlag(best, 1200, { kind: "float" });
-        await game.frames(15, { dt: 0.1 });
-        assert.deepEqual(earned(), { revision: 2, ids: [green] });
-        assert.deepEqual(game.faults, []);
-        return;
-      }
       assert.ok(!slow.includes("Requires support for saved times"));
       assert.ok(slow.includes("Best time 00:45.25 · Target 00:40"));
       game.setFlag(best, 2400.5, { kind: "float" });
@@ -767,11 +758,6 @@ export default {
       game.setFlag(recorded, 0, { kind: "bool" });
       const ids = () => (game.storedData("profile")!["unlocked-base"] as { ids: string[] }).ids;
       await game.frames(30, { dt: 0.1 });
-      if (!has("game.flags.getFloat")) {
-        assert.deepEqual(ids(), regular);
-        assert.deepEqual(game.faults, []);
-        return;
-      }
       assert.deepEqual(regularIds.filter(id => !ids().includes(id)).sort(),
         ["boss-hero-of-time-gold-time", "boss-hero-of-time-master-time"]);
       assert.ok(!ids().includes(goldId));
@@ -1023,6 +1009,46 @@ export default {
       game.enterMap("test-village");
       await game.frames(2);
       assert.equal(game.logs.filter(({ text }) => text.startsWith("Unlocked achievement: ")).length, 3);
+      assert.deepEqual(game.faults, []);
+    },
+  },
+
+  "uses saved chest checks without guessing inventory counts when items.held is absent": {
+    fake: true,
+    run: async (game, assert) => {
+      game.removeFeature("items.held");
+      game.contentData({ placements: testPlacements });
+      game.loadSlot(0).setHeld("Weapon_Shield_Deku", 1).checkPlace(hylianShieldChest).enterMap("test-field");
+      await game.frames(40);
+      assert.deepEqual(game.storedData("profile")?.["unlocked-base"], { revision: 2, ids: ["hylian-shield"] });
+      game.checkPlace(dekuShieldChest);
+      await game.frames(8);
+      assert.deepEqual(game.storedData("profile")?.["unlocked-base"], { revision: 2, ids: ["hylian-shield", "deku-shield"] });
+      assert.deepEqual(game.faults, []);
+    },
+  },
+
+  "keeps the Mods catalog and timed awards working without a pause page": {
+    fake: true,
+    run: async (game, assert) => {
+      game.removeFeature("game.pauseMenu.addPage");
+      game.contentData({ placements: testPlacements });
+      game.ui.host("erlo68/achievements", "settings");
+      game.loadSlot(0).setFlag("Gohma_DefeatBoss", 1, { kind: "bool" })
+        .setFlag("DreamWorld_TimeTrial.Enemy_DungeonBoss_Gohma.HaveRecordedTime", 1, { kind: "bool" })
+        .setFlag("DreamWorld_TimeTrial.Enemy_DungeonBoss_Gohma.BestTimeFrame", 1110, { kind: "float" })
+        .enterMap("test-field");
+      await game.frames(40);
+      assert.deepEqual(game.menu.pausePages, ["collection", "equipment", "items", "system"]);
+      assert.ok((await settingsCatalogTexts(game)).includes("Best time 00:18.50 · Target 00:40"));
+      assert.deepEqual(game.storedData("profile")?.["unlocked-base"], {
+        revision: 2, ids: ["boss-gohma-story-clear", "boss-gohma-gold-time", "boss-gohma-master-time"],
+      });
+      game.setSetting("achievements_enabled", false);
+      await game.frames(3);
+      game.setSetting("achievements_enabled", true);
+      await game.frames(8);
+      assert.ok(game.ui.nodes("settings").length > 0);
       assert.deepEqual(game.faults, []);
     },
   },
