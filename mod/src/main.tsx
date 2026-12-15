@@ -3,13 +3,14 @@ import type { Subscription } from "longshot";
 import { read } from "longshot/content";
 import { flags, mapLoaded, paused, state } from "longshot/game";
 import { gameLang, lang, t, tGame } from "longshot/i18n";
-import { checked, checksReset, granted, held } from "longshot/items";
+import * as items from "longshot/items";
 import log from "longshot/log";
 import player from "longshot/player";
 import settings from "longshot/settings";
 import { profile, save } from "longshot/storage";
 import { after, every } from "longshot/time";
-import { Box, createPausePage, memo, mount, styles, Text, useState } from "longshot/ui";
+import * as ui from "longshot/ui";
+import { Box, memo, mount, styles, Text, useState } from "longshot/ui";
 import { Button } from "longshot/ui/kit";
 import type { Mounted } from "longshot/ui";
 import { destinations } from "longshot/world";
@@ -48,10 +49,14 @@ const savedPlacementValues = new Map<string, boolean | null>();
 const inventory = new Map<string, number>();
 const shopItemNames = new Set(shopRewardItems.values());
 
+// These services depend on the running game. Missing counts are unknown, even for the fourth heart piece.
+const held = has("items.held") ? items.held : undefined;
+if (!held) log.warn("Inventory counts unavailable. Achievements will use saved checks and purchases.");
+
 function inventoryHeld(item: string): number | null {
   const cached = inventory.get(item);
   if (cached !== undefined) return cached;
-  const count = held(item);
+  const count = held?.(item) ?? null;
   if (count !== null) inventory.set(item, count);
   return count;
 }
@@ -227,7 +232,10 @@ const s = styles({
 const enableSetting = "achievements_enabled";
 let enabled = false;
 // Only this registration owns the pause tab. The framework handles Back, placement and transitions.
-const pausePage = createPausePage({ id: "achievements", label: tGame("pause.achievements") }, { before: "system" });
+const pausePage = has("game.pauseMenu.addPage")
+  ? ui.createPausePage({ id: "achievements", label: tGame("pause.achievements") }, { before: "system" })
+  : undefined;
+if (!pausePage) log.warn("Pause pages unavailable. Open Achievements in the Mods menu.");
 let settingsPage: Mounted | undefined;
 let body: Mounted | undefined;
 let pageUpdate: Subscription | undefined;
@@ -371,7 +379,7 @@ function queuePageUpdate(): void {
   pageUpdate = after(0, () => {
     pageUpdate = undefined;
     settingsPage?.update(settingsCatalogElement());
-    body?.update(<AchievementBrowser {...catalogView()} page={pausePage} />);
+    if (pausePage) body?.update(<AchievementBrowser {...catalogView()} page={pausePage} />);
   });
 }
 
@@ -381,7 +389,7 @@ function syncLanguage(): void {
   const language = lang();
   if (tabLanguage !== gameLang()) {
     tabLanguage = gameLang();
-    pausePage.setLabel(tGame("pause.achievements"));
+    pausePage?.setLabel(tGame("pause.achievements"));
   }
   if (shownLanguage !== language) {
     shownLanguage = language;
@@ -474,7 +482,7 @@ function playerProgress(checks: CollectibleChecks, onStoryMap: boolean): Record<
   if (heartPieces === 3 && onStoryMap && mainWorldMaxHearts !== null && bossContainers !== null
     && containers.length === 8 && containers.every((flag) => flag !== null) && mainWorldMaxHearts === 4 + bossContainers) {
     const link = player.state();
-    if (link?.heartPieces === 4 && link.maxLife === mainWorldMaxHearts * 4 && held("Obj_Heart_Piece") === 0) {
+    if (link?.heartPieces === 4 && link.maxLife === mainWorldMaxHearts * 4 && held?.("Obj_Heart_Piece") === 0) {
       heartPieces = 4;
     }
   }
@@ -637,7 +645,7 @@ function announce(awards: readonly string[]): void {
 
 function syncEnabled(): void {
   const next = settings.get(enableSetting) === true;
-  pausePage.setVisible(next);
+  pausePage?.setVisible(next);
   if (next === enabled) return;
   enabled = next;
 
@@ -651,13 +659,15 @@ function syncEnabled(): void {
     loadBossNames();
     if (pruneRegistrations()) refreshModCatalog();
     settingsPage = mount(settingsCatalogElement(), { surface: "settings" });
-    body = pausePage.mount(<AchievementBrowser {...catalogView()} page={pausePage} />);
+    if (pausePage) {
+      body = pausePage.mount(<AchievementBrowser {...catalogView()} page={pausePage} />);
+      subscriptions.push(pausePage.onEnter.on(syncLanguage));
+    }
     const tracker = createPurchaseTracker(id => {
       const bought = purchases();
       if (!bought.includes(id)) save.set(purchasesKey, [...bought, id]);
     });
     subscriptions.push(
-      pausePage.onEnter.on(syncLanguage),
       save.loaded.on(({ playthroughId }) => {
         tracker.loaded(playthroughId);
         onSaveLoaded();
@@ -673,12 +683,12 @@ function syncEnabled(): void {
           queueReconcile();
         }
       }),
-      checksReset.on(() => {
+      items.checksReset.on(() => {
         inventory.clear();
         resetSavedPlacements();
         queueReconcile();
       }),
-      checked.on(({ id, resets }) => {
+      items.checked.on(({ id, resets }) => {
         if (resets) return;
         const skulltula = collectibles?.skulltulas.has(id);
         if (!skulltula && !rewardPlacementIds.has(id) && !heartPlacementIds.has(id)) return;
@@ -686,7 +696,7 @@ function syncEnabled(): void {
         if (skulltula && savedPlacementsReady) (collectedSkulltulas ??= new Set()).add(id);
         queueReconcile();
       }),
-      granted.on(event => {
+      items.granted.on(event => {
         if (settings.get(enableSetting) !== true) return;
         tracker.grant(event);
         if (!event.currentSave) return;

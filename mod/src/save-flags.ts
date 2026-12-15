@@ -1,4 +1,3 @@
-import { has } from "longshot";
 import { flags } from "longshot/game";
 import { catalogue, states } from "longshot/progress";
 import { bossChallenges, readBossTimes } from "./boss-challenges.ts";
@@ -8,14 +7,11 @@ import { namedFlags } from "./flag-names.ts";
 
 const names = namedFlags.map(([, name]) => name);
 
-// Older builds still support the ordinary catalog, but cannot prove a timed medal.
-export const canReadBossTimes = has("game.flags.getFloat");
 const recordFlags = bossChallenges.flatMap(({ clear, recorded, best }) => [
   clear, ...(recorded ? [recorded] : []), ...(typeof best === "string" ? [] : best),
 ]);
 
 export function readSavedBossTimes(): BossTimes | undefined {
-  if (!canReadBossTimes) return undefined;
   const values = flags.getMany(recordFlags);
   if (values.every(value => value === null)) return undefined; // Retry when the save is ready.
   const records = new Map(recordFlags.map((name, i) => [name, values[i]]));

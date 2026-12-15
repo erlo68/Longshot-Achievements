@@ -5,7 +5,6 @@ import { Box, List, Scroll, settingSpec, styles, Text, useEvent, useFrame, useRe
 import type { PausePage } from "longshot/ui";
 import { Checkbox, Choice } from "longshot/ui/kit";
 import { countsTowardGold, goldId } from "./catalog.ts";
-import { canReadBossTimes } from "./save-flags.ts";
 import type { Achievement, RupeeTier } from "./catalog.ts";
 import { bossActorName, bossMedalId, bossStoryId, bossTime, formattedBossTime, medalTargetSeconds } from "./boss-challenges.ts";
 import type { BossNames, BossTimes } from "./boss-challenges.ts";
@@ -125,7 +124,6 @@ export function achievementCard(
   const hidden = isHidden(entry, earned);
   const name = entryTitle(entry, earned, time, actorName);
   const counter = rowCounter(entry, { earned, progress });
-  const pending = !canReadBossTimes && entry.bossTiming && !earned.has(entry.id);
   const copy = (
     <>
       <Text style={[s.tierLabel, s.detailLabel, { color: palette[entry.tier].light }]} maxLines={1}>{t("tier." + entry.tier)}</Text>
@@ -138,7 +136,6 @@ export function achievementCard(
           time: formattedBossTime(time), target: formattedBossTime(medalTargetSeconds(entry.bossTiming), false),
         })}</Text>
       )}
-      {pending && <Text style={s.accent}>{t("bossTime.unavailable")}</Text>}
       {counter && <Text>{t("count", counter)}</Text>}
     </>
   );
@@ -353,7 +350,6 @@ export function AchievementBrowser({ entries, earned, progress, bossNames, bossT
         <Box style={s.gold}>
           <RupeeBadge tier="gold" size={88} locked={!gold} />
           <Text style={s.centered} maxLines={2}>{title(goldId)}</Text>
-          {!canReadBossTimes && !gold && <Text style={[s.centered, s.accent]} maxLines={2}>{t("bossTime.unavailable")}</Text>}
         </Box>
         {/* All four lists share a vertical centre. At either end, Up and Down stay in that lane. */}
         <Box style={[s.column, s.fill]}>
@@ -438,7 +434,6 @@ export function AchievementBrowser({ entries, earned, progress, bossNames, bossT
                         return (
                           <Box style={[s.row, locked && s.muted, !onSidebar && detail?.id === entry.id && s.selection]}>
                             <Text style={s.fill} maxLines={2}>{text}</Text>
-                            {!canReadBossTimes && entry.bossTiming && locked && <Text style={s.accent}>{t("bossTime.pending")}</Text>}
                             {count && <Text style={s.counter}>{t("count", count)}</Text>}
                           </Box>
                         );
