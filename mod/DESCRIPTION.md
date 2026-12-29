@@ -1,6 +1,8 @@
-Open **Achievements** between **Items** and **System** in the pause menu. Pick up where your current save leaves off, check which collectibles you’re missing or see how close your best time is to a Master medal.
+**Requires Longshot 4.2.0+ or nightly 1542+ and Launcher 2.0.0+ (2.2.0+ for the catalog).**
 
-**Use Longshot nightly 1542 or later, or a stable release after 4.1.0 that includes saved-time support.** Stable 4.1.0 and older nightlies lack `game.flags.getFloat`, which Achievements now requires to load.
+For full controller navigation in the Mods tab, use Longshot nightly 1895 or later.
+
+Open **Achievements** between **Items** and **System** in the pause menu. Pick up where your current save leaves off, check which collectibles you’re missing or see how close your best time is to a Master medal.
 
 # Earn the Gold Rupee
 

@@ -11,7 +11,7 @@ import { profile, save } from "longshot/storage";
 import { after, every } from "longshot/time";
 import * as ui from "longshot/ui";
 import { Box, memo, mount, styles, Text, useState } from "longshot/ui";
-import { Button } from "longshot/ui/kit";
+import { Button, Page, PageBody } from "longshot/ui/kit";
 import type { Mounted } from "longshot/ui";
 import { destinations } from "longshot/world";
 import { catalog, goldId, hasAllBaseAchievements, newAwards, progressReader, trackedItems } from "./catalog.ts";
@@ -326,8 +326,7 @@ const SettingsAchievementCard = memo(function SettingsAchievementCard({ entry, t
   return achievementCard(entry, earned, progress, time, actorName);
 });
 
-// The Mods tab hosts the catalog at its full measured height. Leave room for wrapped descriptions
-// under the host's 16,384-unit layout limit while keeping the menu's existing scroll container.
+// Leave room for wrapped descriptions under the host's 16,384-unit layout limit.
 const settingsPageSize = 32;
 
 function SettingsCatalog({ entries, earned, progress, bossTimes, bossNames, language }: ReturnType<typeof catalogView> & {
@@ -371,7 +370,13 @@ function SettingsCatalog({ entries, earned, progress, bossTimes, bossNames, lang
 }
 
 function settingsCatalogElement() {
-  return <SettingsCatalog {...catalogView()} earned={new Set(earned)} bossNames={new Map(bossNames)} language={lang()} />;
+  return (
+    <Page>
+      <PageBody page="achievements-catalog">
+        <SettingsCatalog {...catalogView()} earned={new Set(earned)} bossNames={new Map(bossNames)} language={lang()} />
+      </PageBody>
+    </Page>
+  );
 }
 
 function queuePageUpdate(): void {

@@ -1,6 +1,5 @@
 import { t } from "longshot/i18n";
 import { pad } from "longshot/input";
-import { now } from "longshot/time";
 import { Box, List, Scroll, settingSpec, styles, Text, useEvent, useFrame, useRef, useSetting, useState } from "longshot/ui";
 import type { PausePage } from "longshot/ui";
 import { Checkbox, Choice } from "longshot/ui/kit";
@@ -187,7 +186,7 @@ type Filter = typeof filters[number];
 function makeViewport() {
   return {
     initialEnd: 0, first: 0, last: 0, height: 0, generation: 0,
-    anchor: 0, beforeStep: undefined as { anchor: number; at: number } | undefined,
+    anchor: 0,
   };
 }
 type Viewport = ReturnType<typeof makeViewport>;
@@ -198,7 +197,6 @@ function viewports() {
 // Longshot's wheel travels 100 virtual pixels per notch. A range spans at
 // most one 65px row of possible offsets, so at most one resting point fits.
 const wheelTravel = 100;
-const clickWindowMs = 300;
 function scrollOffset(view: Viewport, count: number) {
   const { initialEnd, first, last, height, anchor } = view;
   if (!initialEnd || !height || count * rowHeight <= height) return 0;
@@ -225,7 +223,6 @@ function updateRange(view: Viewport, first: number, last: number, count: number)
   if (!view.initialEnd) view.initialEnd = last;
   view.first = first;
   view.last = last;
-  view.beforeStep = undefined;
   // A fling can stop against an edge between notches. In a short list the
   // final row can show before the bottom, so prefer a wheel stop that fits.
   const visibleEnd = last - view.initialEnd + Math.ceil(view.height / rowHeight);
@@ -235,18 +232,13 @@ function updateRange(view: Viewport, first: number, last: number, count: number)
   }
 }
 
-function selectRow(view: Viewport, count: number, previous: number, index: number) {
-  view.beforeStep = undefined;
-  // Up/Down reveals one adjacent row. A small reveal may keep the same range.
-  if (previous < 0 || Math.abs(index - previous) !== 1) return;
+function selectRow(view: Viewport, count: number, index: number) {
+  // Longshot reveals a changed List selection, including a clicked partial
+  // row. A short reveal can leave the rendered range unchanged (#4035).
   const offset = scrollOffset(view, count);
   const top = index * rowHeight;
   const target = Math.min(top, Math.max(offset, top + rowHeight - view.height));
-  if (target !== offset) {
-    // A pointer click sends a change followed by a press without scrolling.
-    view.beforeStep = { anchor: view.anchor, at: now() };
-    view.anchor = target;
-  }
+  if (target !== offset) view.anchor = target;
 }
 
 function alignedIndex(view: Viewport, y: number, count: number) {
@@ -318,7 +310,6 @@ export function AchievementBrowser({ entries, earned, progress, bossNames, bossT
       // fresh follower when advancing. Moving up just shortens the visible range.
       if (!follow && below) view.generation++;
       const end = Math.min(rows.length, direction > 0 ? next + 1 : next + capacity);
-      view.beforeStep = undefined;
       view.anchor = Math.max(0, end * rowHeight - view.height);
       setFollow({ tier, end });
     }
@@ -410,22 +401,12 @@ export function AchievementBrowser({ entries, earned, progress, bossNames, bossT
                       }}
                       onRange={({ first, last }) => updateRange(views.current[tier], first, last, rows.length)}
                       onFocus={() => enterColumn(tier, rows)}
-                      onBlur={() => {
-                        views.current[tier].beforeStep = undefined;
-                        leaveColumn();
-                      }}
+                      onBlur={leaveColumn}
                       onChange={(i, entry) => {
-                        selectRow(views.current[tier], rows.length, index, i);
+                        selectRow(views.current[tier], rows.length, i);
                         setSelected(entry.id);
                       }}
-                      onPress={entry => {
-                        const view = views.current[tier];
-                        // Confirm also fires onPress. Only pair a click with a recent change.
-                        const step = view.beforeStep;
-                        if (step && now() - step.at <= clickWindowMs) view.anchor = step.anchor;
-                        view.beforeStep = undefined;
-                        setSelected(entry.id);
-                      }}
+                      onPress={entry => setSelected(entry.id)}
                       render={entry => {
                         const count = rowCounter(entry, { earned, progress });
                         const locked = !earned.has(entry.id);

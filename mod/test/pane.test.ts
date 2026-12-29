@@ -125,7 +125,7 @@ export default {
       assert.deepEqual(game.faults, []);
     },
   },
-  "a pointer can select a clipped row while a controller step reveals it": {
+  "a pointer can select a clipped row and cross tiers at the revealed centre, just like a controller": {
     fake: true, run: async (game, assert) => {
       await open(game);
       await move(game, "right");
@@ -155,21 +155,28 @@ export default {
       game.ui.click(hit!);
       await game.frames(10);
       assert.equal(list("green").props?.selected, index);
-      assert.equal(game.ui.scroll(list("green")).offset, offset);
-      const centre = Math.min(height - 1, (index + 0.5) * 65 - offset);
+      const clickOffset = game.ui.scroll(list("green")).offset;
+      assert.equal(clickOffset, (index + 1) * 65 - height);
+      const centre = (index + 0.5) * 65 - clickOffset;
       const blueOffset = game.ui.scroll(list("blue")).offset;
       await move(game, "right");
       assert.equal(list("blue").props?.selected, Math.floor((centre + blueOffset) / 65));
 
-      // An adjacent controller step can reveal that same row without changing
-      // the reported range when the first few rows are still rendered.
+      // Re-create the same clipping for the controller. Starting from the
+      // pointer's revealed position would leave nothing to scroll.
       await move(game, "left");
+      game.ui.wheel(list("green"), -10);
+      await game.frames(40);
+      game.ui.wheel(list("green"), 1);
+      await game.frames(40);
       game.ui.change(list("green"), index - 1);
       await game.frames(4);
+      assert.equal(game.ui.scroll(list("green")).offset, offset);
       await move(game, "down");
       await game.frames(40);
       const revealed = game.ui.scroll(list("green")).offset;
-      assert.ok(revealed > offset);
+      assert.equal(list("green").props?.selected, index);
+      assert.equal(revealed, clickOffset);
       const revealedCentre = (index + 0.5) * 65 - revealed;
       await move(game, "confirm");
       await move(game, "right");

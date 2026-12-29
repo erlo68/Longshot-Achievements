@@ -1,3 +1,7 @@
+**Requires Longshot 4.2.0+ or nightly 1542+ and Launcher 2.0.0+ (2.2.0+ for the catalog).**
+
+For full controller navigation in the Mods tab, use Longshot nightly 1895 or later. It includes the [controller scrolling fix](https://git.magicbean.dev/MagicBeanDev/Longshot/pulls/4492).
+
 <p align="center">
   <img src="mod/media/icon.png" width="104" height="104" alt="Faceted Gold Rupee">
 </p>
@@ -18,9 +22,8 @@ Open the pause menu to see what you’ve earned, what you’ve missed and which 
 
 ## Installation
 
-1. Use **Longshot nightly 1542 or later** or a **stable release after 4.1.0** that includes saved-time support. Stable 4.1.0 and earlier nightlies lack the required `game.flags.getFloat` API.
-2. Download the `.lsmod` from [Releases](https://github.com/erlo68/Longshot-Achievements/releases/latest). In the launcher, choose **Mods → Add mods → Add a file** and select it.
-3. Review the permissions, enable **Achievements** and load your save. Open the pause menu and select **Achievements**.
+1. Install **Achievements** from the launcher catalog or download the `.lsmod` from [Releases](https://github.com/erlo68/Longshot-Achievements/releases/latest) and choose **Mods → Add mods → Add a file**.
+2. Review the permissions, enable **Achievements** and load your save. Open the pause menu and select **Achievements**.
 
 The mod ID is `erlo68/achievements`. You can also browse the paged catalog and change settings under **Insert → Mods → Achievements**.
 
